@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIKVM / AIKVM.net — BIOS-level IP-KVM for Humans &amp; AI Agents | Powered by IM.codes</title>
+  <link rel="icon" href="./assets/im.png" />
+  <style>
+    :root {
+      --bg: #050811;
+      --bg-soft: #0b1222;
+      --glass: rgba(18, 27, 46, 0.72);
+      --glass-border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(56,189,248,0.14), transparent 42%),
+                  radial-gradient(circle at 85% 15%, rgba(129,140,248,0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 8, 17, 0.78);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); font-size: 18px; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-link:hover { color: var(--text); text-decoration: none; }
+    select.lang-select {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc; font-size: 13px; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.12;
+      margin: 0 auto 18px;
+      max-width: 900px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f8fafc 30%, #7dd3fc 70%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 740px; margin: 0 auto 30px;
+      color: var(--muted); font-size: clamp(16px, 2vw, 19px);
+    }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+    }
+    .btn-ghost {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+    }
+    .section { padding: 44px 0; }
+    .section-title { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.015em; }
+    .section-desc { color: var(--muted); margin: 0 0 26px; max-width: 740px; }
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.35);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .stat-card h3 { margin: 0 0 6px; font-size: 20px; color: #f8fafc; letter-spacing: -0.01em; }
+    .stat-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .shot img, .topology img {
+      width: 100%; border-radius: 12px; display: block;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .shot figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .feature h3 { margin: 0 0 8px; font-size: 17px; color: #e2e8f0; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+    th { color: #cbd5e1; font-weight: 600; background: rgba(15, 23, 42, 0.45); }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 2px 6px; border-radius: 6px; color: #bae6fd;
+    }
+    footer {
+      border-top: 1px solid var(--glass-border);
+      margin-top: 48px; padding: 28px 0 44px;
+      color: var(--muted); font-size: 13.5px; text-align: center;
+    }
+    .table-wrap { overflow-x: auto; }
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 32px; }
+      .nav { height: auto; padding: 12px 0; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="./assets/im.png" alt="IM.codes" />
+        <span>AIKVM.net</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="https://im.codes" data-i18n="nav_site">IM.codes</a>
+        <a class="nav-link" href="https://aidesk.to" data-i18n="nav_aidesk">AIDesk.to</a>
+        <a class="nav-link" href="https://github.com/im4codes/imcodes" data-i18n="nav_repo">Main Repo</a>
+        <select class="lang-select" id="langSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="ru">Русский</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge" data-i18n="badge">AIKVM.net · Powered by IM.codes · ~$15 AIKVMbox</div>
+      <h1 data-i18n="hero_title">BIOS-level IP-KVM for Humans &amp; AI Agents</h1>
+      <p class="subtitle" data-i18n="hero_sub">Run on AIKVMbox (~$15 reference build) — or your existing One-KVM, PiKVM, NanoKVM, or JetKVM — for a low-latency WebRTC console with hardware H.264, virtual ISO media, ATX power control, and a driverless AI UI bridge.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://im.codes" data-i18n="cta_start">Get Started on IM.codes</a>
+        <a class="btn btn-ghost" href="https://github.com/im4codes/imcodes" data-i18n="cta_source">View Runtime Repo</a>
+        <a class="btn btn-ghost" href="https://aidesk.to" data-i18n="cta_aidesk">Pair with AIDesk.to</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="shots_title">Live Hardware Screenshots</h2>
+      <p class="section-desc" data-i18n="shots_desc">Captured on a real AIKVMbox (V4L2 + HID, H.264 Native V4L2 M2M, 1920×1080) managing a Windows host running aiDesk.to. All device IDs are redacted.</p>
+      <div class="grid-2">
+        <figure class="card shot" style="margin:0;">
+          <img src="./assets/aikvm-control-h264.png" alt="AIKVM 1920x1080 Native V4L2 M2M H.264 Control Console" />
+          <figcaption data-i18n="shot_ctrl_cap">1920×1080 Native V4L2 M2M H.264 remote console with Quick Input, Paste, Virtual Media, and ATX Power.</figcaption>
+        </figure>
+        <figure class="card shot" style="margin:0;">
+          <img src="./assets/aikvm-virtual-media.png" alt="AIKVM Virtual Media MSD Interface" />
+          <figcaption data-i18n="shot_msd_cap">Virtual Media (MSD) modal supporting remote ISO pull/bind over https://, smb://, and nfs://.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="topo_title">Architecture &amp; ~$15 Reference Build</h2>
+      <p class="section-desc" data-i18n="topo_desc">Complete out-of-band control over HDMI, USB OTG (HID + MSD + CDC-ACM serial), and optional ATX GPIO.</p>
+      <div class="card topology">
+        <img src="./assets/aikvm-topology.svg" alt="AIKVM Hardware and Control Topology" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="bench_title">Highlights at a Glance</h2>
+      <div class="grid-4">
+        <div class="card stat-card">
+          <h3 data-i18n="h1_t">1080p · Up to 60 FPS</h3>
+          <p data-i18n="h1_d">WebRTC P2P direct with no artificial FPS cap; relay adapts by bandwidth.</p>
+        </div>
+        <div class="card stat-card">
+          <h3 data-i18n="h2_t">Hardware H.264</h3>
+          <p data-i18n="h2_d">Low-latency smooth video with automatic MJPEG fallback and recovery.</p>
+        </div>
+        <div class="card stat-card">
+          <h3 data-i18n="h3_t">~$15 AIKVMbox</h3>
+          <p data-i18n="h3_d">BIOS-level control, virtual ISO media, ATX power, and USB HID.</p>
+        </div>
+        <div class="card stat-card">
+          <h3 data-i18n="h4_t">7.5 MB</h3>
+          <p data-i18n="h4_d">Single static binary, zero system dependencies, plug-and-play.</p>
+        </div>
+      </div>
+      <p class="section-desc" style="margin-top:14px; font-size:13px;" data-i18n="bench_note">Capture card natively supports up to 60Hz (1080p/720p); actual frame rate varies with hardware performance (ARMv7 / ARM64 / x86).</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="feat_title">Core Capabilities</h2>
+      <div class="grid-3">
+        <div class="card feature">
+          <h3 data-i18n="f1_t">Native V4L2 M2M H.264</h3>
+          <p data-i18n="f1_d">Hardware-encoded H.264 streaming over WebRTC P2P/TURN with automatic MJPEG fallback and backoff recovery.</p>
+        </div>
+        <div class="card feature">
+          <h3 data-i18n="f2_t">HID &amp; Virtual Media (MSD)</h3>
+          <p data-i18n="f2_d">USB OTG ConfigFS keyboard/mouse (or CH9329 serial HID) plus direct ISO mounting from remote URLs.</p>
+        </div>
+        <div class="card feature">
+          <h3 data-i18n="f3_t">ATX Power Control</h3>
+          <p data-i18n="f3_d">Power and reset control via /dev/gpiochipN with automatic One-KVM SQLite pin detection.</p>
+        </div>
+        <div class="card feature">
+          <h3 data-i18n="f4_t">Driverless AI Serial Bridge</h3>
+          <p data-i18n="f4_d">imcodes-aikvm-bridge connects over CDC-ACM (/dev/ttyGS0 ↔ usbser.sys) for ui_tree and IME-bypassing type_text.</p>
+        </div>
+        <div class="card feature">
+          <h3 data-i18n="f5_t">Multi-Backend Compatibility</h3>
+          <p data-i18n="f5_d">Unified drivers for One-KVM v2, PiKVM kvmd, NanoKVM, JetKVM, and native V4L2 + HID hosts.</p>
+        </div>
+        <div class="card feature">
+          <h3 data-i18n="f6_t">Two-Layer with AIDesk</h3>
+          <p data-i18n="f6_d">Use AIDesk for unthrottled 4K OS desktop control and AIKVM for UEFI/BIOS, recovery, and hard resets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="oss_title">Open-Source KVM Compatibility &amp; Acknowledgements</h2>
+      <p class="section-desc" data-i18n="oss_desc">Protocol integration and community attribution only. No GPL or AGPL source code is copied or bundled in this repository or in IM.codes.</p>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_proj">Project</th>
+              <th data-i18n="th_stars">Stars</th>
+              <th data-i18n="th_lic">License</th>
+              <th data-i18n="th_rel">Integration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="https://github.com/mofeng-git/One-KVM">mofeng-git/One-KVM</a></strong> · <a href="https://docs.one-kvm.cn">docs</a></td>
+              <td>2,676★</td>
+              <td><code>AGPL-3.0</code></td>
+              <td><code>one_kvm_v2</code> &amp; SQLite ATX pin detection</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://github.com/pikvm/pikvm">pikvm/pikvm</a></strong> · <a href="https://pikvm.org">site</a></td>
+              <td>10,652★</td>
+              <td><code>GPL-3.0</code></td>
+              <td><code>kvmd</code> driver</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://github.com/sipeed/NanoKVM">sipeed/NanoKVM</a></strong> · <a href="https://wiki.sipeed.com/nanokvm">wiki</a></td>
+              <td>6,667★</td>
+              <td><code>GPL-3.0</code></td>
+              <td><code>nanokvm_driver</code></td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://github.com/jetkvm/kvm">jetkvm/kvm</a></strong> · <a href="https://jetkvm.com">site</a></td>
+              <td>5,596★</td>
+              <td><code>GPL-2.0</code></td>
+              <td><code>jetkvm_driver</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong data-i18n="footer_powered">Powered by IM.codes</strong> ·
+        <a href="https://im.codes">im.codes</a> ·
+        <a href="https://aikvm.net">aikvm.net</a> ·
+        <a href="https://aidesk.to">aidesk.to</a> ·
+        <a href="https://github.com/im4codes/imcodes">Source-available (BSL 1.1)</a> ·
+        <a href="https://github.com/im4codes/aikvm">im4codes/aikvm</a> ·
+        <a href="https://github.com/im4codes/aidesk">im4codes/aidesk</a> ·
+        <a href="./NOTICE.md">NOTICE.md</a> ·
+        <a href="./README.md">README</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      "en": {
+        nav_site: "IM.codes", nav_aidesk: "AIDesk.to", nav_repo: "Main Repo",
+        badge: "AIKVM.net · Powered by IM.codes · ~$15 AIKVMbox",
+        hero_title: "BIOS-level IP-KVM for Humans & AI Agents",
+        hero_sub: "Run on AIKVMbox (~$15 reference build) — or your existing One-KVM, PiKVM, NanoKVM, or JetKVM — for a low-latency WebRTC console with hardware H.264, virtual ISO media, ATX power control, and a driverless AI UI bridge.",
+        cta_start: "Get Started on IM.codes", cta_source: "View Runtime Repo", cta_aidesk: "Pair with AIDesk.to",
+        shots_title: "Live Hardware Screenshots",
+        shots_desc: "Captured on a real AIKVMbox (V4L2 + HID, H.264 Native V4L2 M2M, 1920×1080) managing a Windows host running aiDesk.to. All device IDs are redacted.",
+        shot_ctrl_cap: "1920×1080 Native V4L2 M2M H.264 remote console with Quick Input, Paste, Virtual Media, and ATX Power.",
+        shot_msd_cap: "Virtual Media (MSD) modal supporting remote ISO pull/bind over https://, smb://, and nfs://.",
+        topo_title: "Architecture & ~$15 Reference Build",
+        topo_desc: "Complete out-of-band control over HDMI, USB OTG (HID + MSD + CDC-ACM serial), and optional ATX GPIO.",
+        feat_title: "Core Capabilities",
+        f1_t: "Native V4L2 M2M H.264", f1_d: "Hardware-encoded H.264 streaming over WebRTC P2P/TURN with automatic MJPEG fallback and backoff recovery.",
+        f2_t: "HID & Virtual Media (MSD)", f2_d: "USB OTG ConfigFS keyboard/mouse (or CH9329 serial HID) plus direct ISO mounting from remote URLs.",
+        f3_t: "ATX Power Control", f3_d: "Power and reset control via /dev/gpiochipN with automatic One-KVM SQLite pin detection.",
+        f4_t: "Driverless AI Serial Bridge", f4_d: "imcodes-aikvm-bridge connects over CDC-ACM (/dev/ttyGS0 ↔ usbser.sys) for ui_tree and IME-bypassing type_text.",
+        f5_t: "Multi-Backend Compatibility", f5_d: "Unified drivers for One-KVM v2, PiKVM kvmd, NanoKVM, JetKVM, and native V4L2 + HID hosts.",
+        f6_t: "Two-Layer with AIDesk", f6_d: "Use AIDesk for unthrottled 4K OS desktop control and AIKVM for UEFI/BIOS, recovery, and hard resets.",
+        oss_title: "Open-Source KVM Compatibility & Acknowledgements",
+        oss_desc: "Protocol integration and community attribution only. No GPL or AGPL source code is copied or bundled in this repository or in IM.codes.",
+        th_proj: "Project", th_stars: "Stars", th_lic: "License", th_rel: "Integration",
+        bench_title: "Highlights at a Glance",
+        h1_t: "1080p · Up to 60 FPS", h1_d: "WebRTC P2P direct with no artificial FPS cap; relay adapts by bandwidth.",
+        h2_t: "Hardware H.264", h2_d: "Low-latency smooth video with automatic MJPEG fallback and recovery.",
+        h3_t: "~$15 AIKVMbox", h3_d: "BIOS-level control, virtual ISO media, ATX power, and USB HID.",
+        h4_t: "7.5 MB", h4_d: "Single static binary, zero system dependencies, plug-and-play.",
+        bench_note: "Capture card natively supports up to 60Hz (1080p/720p); actual frame rate varies with hardware performance (ARMv7 / ARM64 / x86).",
+        footer_powered: "Powered by IM.codes"
+      },
+      "zh-CN": {
+        nav_site: "IM.codes", nav_aidesk: "AIDesk.to", nav_repo: "主仓库",
+        badge: "AIKVM.net · Powered by IM.codes · 约 ¥100（~$15 AIKVMbox）",
+        hero_title: "面向人类与 AI 代理的 BIOS 级 IP-KVM",
+        hero_sub: "基于约 $15 的 AIKVMbox（或现有 One-KVM、PiKVM、NanoKVM、JetKVM）打造低延迟 WebRTC 控制台，支持硬件 H.264、虚拟光驱、ATX 电源控制与免驱 AI 串口桥。",
+        cta_start: "前往 IM.codes 开始", cta_source: "查看运行时主仓", cta_aidesk: "搭配 AIDesk.to 使用",
+        shots_title: "实机截图",
+        shots_desc: "实机拍摄于 AIKVMbox（V4L2 + HID，H.264 Native V4L2 M2M，1920×1080），被控端运行 aiDesk.to。所有设备 ID 已脱敏。",
+        shot_ctrl_cap: "1920×1080 原生 V4L2 M2M H.264 控制画面，支持快捷输入、粘贴、虚拟媒体与 ATX 电源控制。",
+        shot_msd_cap: "Virtual Media (MSD) 虚拟媒体界面，支持通过 https://、smb://、nfs:// 拉取并挂载 ISO。",
+        topo_title: "架构与 ~$15 参考拓扑",
+        topo_desc: "通过 HDMI 采集、USB OTG（HID + MSD + CDC-ACM 串口）及可选 ATX GPIO 实现完整带外控制。",
+        feat_title: "核心能力",
+        f1_t: "原生 V4L2 M2M H.264", f1_d: "硬件编码 H.264 经由 WebRTC P2P/TURN 推流，支持 MJPEG 自动回退与退避恢复。",
+        f2_t: "HID 与虚拟媒体 (MSD)", f2_d: "支持 USB OTG ConfigFS 键鼠（或 CH9329 串口 HID）及远程 ISO 镜像挂载。",
+        f3_t: "ATX 电源控制", f3_d: "通过 /dev/gpiochipN 实现开关机/重启，自动识别 One-KVM SQLite 引脚配置。",
+        f4_t: "免驱 AI 串口桥", f4_d: "imcodes-aikvm-bridge 经由 CDC-ACM（/dev/ttyGS0 ↔ usbser.sys）提供 ui_tree 与绕过输入法的 type_text。",
+        f5_t: "多后端协议兼容", f5_d: "统一驱动兼容 One-KVM v2、PiKVM kvmd、NanoKVM、JetKVM 与原生 V4L2 + HID。",
+        f6_t: "与 AIDesk 双层协同", f6_d: "AIDesk 负责 OS 层免费不限速 4K 远程桌面，AIKVM 负责 UEFI/BIOS、崩溃救援与硬重启。",
+        oss_title: "开源 KVM 兼容性与致谢",
+        oss_desc: "仅做协议兼容性对接与社区致谢，本仓与 IM.codes 均不包含任何 GPL/AGPL 源码。",
+        th_proj: "项目", th_stars: "Stars", th_lic: "协议", th_rel: "对接方式",
+        bench_title: "核心规格一览",
+        h1_t: "1080p · 最高 60 FPS", h1_d: "WebRTC P2P 直连不设人为帧率上限，中转按带宽自适应控流。",
+        h2_t: "Hardware H.264", h2_d: "低延迟流畅画面，异常自动回退 MJPEG 并自动恢复。",
+        h3_t: "~$15 AIKVMbox", h3_d: "BIOS 级控机、虚拟光驱 ISO、ATX 电源与 USB HID。",
+        h4_t: "7.5 MB", h4_d: "单个静态文件，零系统依赖，即插即用。",
+        bench_note: "采集卡原生支持最高 60Hz（1080p/720p），实际帧率随硬件性能变化（ARMv7 / ARM64 / x86）。",
+        footer_powered: "Powered by IM.codes"
+      },
+      "zh-TW": {
+        nav_site: "IM.codes", nav_aidesk: "AIDesk.to", nav_repo: "主倉庫",
+        badge: "AIKVM.net · Powered by IM.codes · 約 $15 AIKVMbox",
+        hero_title: "面向人類與 AI 代理的 BIOS 級 IP-KVM",
+        hero_sub: "基於約 $15 的 AIKVMbox（或既有 One-KVM、PiKVM、NanoKVM、JetKVM）打造低延遲 WebRTC 主控台，支援硬體 H.264、虛擬光碟、ATX 電源控制與免驅 AI 序列橋。",
+        cta_start: "前往 IM.codes 開始", cta_source: "查看執行期主倉", cta_aidesk: "搭配 AIDesk.to 使用",
+        shots_title: "實機截圖",
+        shots_desc: "實機拍攝於 AIKVMbox（V4L2 + HID、H.264 Native V4L2 M2M、1920×1080），裝置 ID 已去識別化。",
+        shot_ctrl_cap: "1920×1080 原生 V4L2 M2M H.264 控制畫面，支援快捷輸入、虛擬媒體與 ATX 電源。",
+        shot_msd_cap: "Virtual Media (MSD) 介面，支援 https://、smb://、nfs:// 遠端 ISO 掛載。",
+        topo_title: "架構與 ~$15 參考拓撲",
+        topo_desc: "透過 HDMI、USB OTG（HID + MSD + CDC-ACM）與選配 ATX GPIO 實現完整頻外控制。",
+        feat_title: "核心能力",
+        f1_t: "原生 V4L2 M2M H.264", f1_d: "硬體編碼 H.264 經由 WebRTC P2P/TURN 串流，支援 MJPEG 自動回退與退避復原。",
+        f2_t: "HID 與虛擬媒體 (MSD)", f2_d: "支援 USB OTG ConfigFS 鍵鼠（或 CH9329）及遠端 ISO 掛載。",
+        f3_t: "ATX 電源控制", f3_d: "透過 /dev/gpiochipN 控制開關機，自動辨識 One-KVM SQLite 腳位。",
+        f4_t: "免驅 AI 序列橋", f4_d: "imcodes-aikvm-bridge 透過 CDC-ACM 提供 ui_tree 與繞過輸入法的 type_text。",
+        f5_t: "多後端相容", f5_d: "支援 One-KVM v2、PiKVM kvmd、NanoKVM、JetKVM 與原生 V4L2 + HID。",
+        f6_t: "與 AIDesk 雙層協同", f6_d: "AIDesk 負責 OS 層 4K 遠端桌面，AIKVM 負責 UEFI/BIOS 與硬體救援。",
+        oss_title: "開源 KVM 相容性與致謝",
+        oss_desc: "僅做協定相容性對接與致謝，本倉與 IM.codes 均不包含任何 GPL/AGPL 原始碼。",
+        th_proj: "專案", th_stars: "Stars", th_lic: "授權", th_rel: "對接方式",
+        bench_title: "核心規格一覽",
+        h1_t: "1080p · 最高 60 FPS", h1_d: "WebRTC P2P 直連不設人為幀率上限，中轉依頻寬自適應控流。",
+        h2_t: "Hardware H.264", h2_d: "低延遲流暢畫面，異常自動回退 MJPEG 並自動復原。",
+        h3_t: "~$15 AIKVMbox", h3_d: "BIOS 級控機、虛擬光碟 ISO、ATX 電源與 USB HID。",
+        h4_t: "7.5 MB", h4_d: "單一靜態執行檔，零系統相依，即插即用。",
+        bench_note: "擷取卡原生支援最高 60Hz（1080p/720p），實際幀率隨硬體效能變化（ARMv7 / ARM64 / x86）。",
+        footer_powered: "Powered by IM.codes"
+      },
+      "ja": {
+        nav_site: "IM.codes", nav_aidesk: "AIDesk.to", nav_repo: "メインリポ",
+        badge: "AIKVM.net · Powered by IM.codes · 約 $15 AIKVMbox",
+        hero_title: "人間と AI エージェントのための BIOS レベル IP-KVM",
+        hero_sub: "約 $15 の AIKVMbox や既存の One-KVM / PiKVM / NanoKVM / JetKVM を、ハードウェア H.264・仮想 ISO・ATX 電源・ドライバレス AI ブリッジ搭載の低遅延 WebRTC コンソールに。",
+        cta_start: "IM.codes で始める", cta_source: "ランタイムを見る", cta_aidesk: "AIDesk.to と連携",
+        shots_title: "実機スクリーンショット",
+        shots_desc: "AIKVMbox（V4L2 + HID、H.264 Native V4L2 M2M、1920×1080）で撮影。ID はマスク済み。",
+        shot_ctrl_cap: "1920×1080 ネイティブ V4L2 M2M H.264 リモートコンソール。",
+        shot_msd_cap: "https://、smb://、nfs:// 対応の仮想メディア（MSD）モーダル。",
+        topo_title: "アーキテクチャと約 $15 構成",
+        topo_desc: "HDMI、USB OTG（HID + MSD + CDC-ACM）、任意 GPIO ATX による完全な帯域外制御。",
+        feat_title: "主な機能",
+        f1_t: "ネイティブ V4L2 M2M H.264", f1_d: "WebRTC P2P/TURN 配信と MJPEG 自動フォールバック。",
+        f2_t: "HID & 仮想メディア", f2_d: "USB OTG ConfigFS HID（CH9329 対応）と ISO マウント。",
+        f3_t: "ATX 電源制御", f3_d: "/dev/gpiochipN 制御と One-KVM SQLite 自動検出。",
+        f4_t: "ドライバレス AI ブリッジ", f4_d: "CDC-ACM 経由で ui_tree と IME 非依存 type_text を提供。",
+        f5_t: "マルチバックエンド", f5_d: "One-KVM v2、PiKVM kvmd、NanoKVM、JetKVM、V4L2 + HID 対応。",
+        f6_t: "AIDesk との二層構成", f6_d: "OS 操作は AIDesk、BIOS/復旧は AIKVM。",
+        oss_title: "オープンソース KVM 互換性・謝辞",
+        oss_desc: "プロトコル互換統合のみ。GPL/AGPL ソースは含みません。",
+        th_proj: "プロジェクト", th_stars: "Stars", th_lic: "ライセンス", th_rel: "統合",
+        bench_title: "主な仕様ハイライト",
+        h1_t: "1080p · 最大 60 FPS", h1_d: "WebRTC P2P 直結は人為的な FPS 上限なし、リレーは帯域幅に応じて自動制御。",
+        h2_t: "Hardware H.264", h2_d: "低遅延で滑らかな映像、異常時は MJPEG に自動切替・自動復旧。",
+        h3_t: "~$15 AIKVMbox", h3_d: "BIOS レベル制御、仮想 ISO、ATX 電源、USB HID。",
+        h4_t: "7.5 MB", h4_d: "単一の静的バイナリ、システム依存ゼロ、プラグアンドプレイ。",
+        bench_note: "キャプチャカードはネイティブ最大 60Hz（1080p/720p）対応。実際のフレームレートはハードウェア性能により異なります（ARMv7 / ARM64 / x86）。",
+        footer_powered: "Powered by IM.codes"
+      },
+      "ko": {
+        nav_site: "IM.codes", nav_aidesk: "AIDesk.to", nav_repo: "메인 저장소",
+        badge: "AIKVM.net · Powered by IM.codes · 약 $15 AIKVMbox",
+        hero_title: "사람과 AI 에이전트를 위한 BIOS 레벨 IP-KVM",
+        hero_sub: "약 $15 AIKVMbox 또는 기존 One-KVM, PiKVM, NanoKVM, JetKVM을 하드웨어 H.264, 가상 ISO, ATX 전원, 무드라이버 AI 브리지 기반 WebRTC 콘솔로 전환하세요.",
+        cta_start: "IM.codes 시작하기", cta_source: "런타임 저장소", cta_aidesk: "AIDesk.to와 연동",
+        shots_title: "실기기 스크린샷",
+        shots_desc: "AIKVMbox(V4L2 + HID, H.264 Native V4L2 M2M, 1920×1080) 실기 캡처. 기기 ID 비식별화 완료.",
+        shot_ctrl_cap: "1920×1080 네이티브 V4L2 M2M H.264 원격 콘솔.",
+        shot_msd_cap: "https://, smb://, nfs:// 지원 가상 미디어(MSD) UI.",
+        topo_title: "아키텍처 및 ~$15 구성",
+        topo_desc: "HDMI, USB OTG(HID + MSD + CDC-ACM), 선택형 ATX GPIO 대역 외 제어.",
+        feat_title: "핵심 기능",
+        f1_t: "네이티브 V4L2 M2M H.264", f1_d: "WebRTC P2P/TURN 스트리밍과 MJPEG 자동 폴백.",
+        f2_t: "HID & 가상 미디어", f2_d: "USB OTG ConfigFS HID(CH9329 지원) 및 ISO 마운트.",
+        f3_t: "ATX 전원 제어", f3_d: "/dev/gpiochipN 제어 및 One-KVM SQLite 자동 인식.",
+        f4_t: "무드라이버 AI 브리지", f4_d: "CDC-ACM 기반 ui_tree 및 IME 우회 type_text.",
+        f5_t: "멀티 백엔드 호환", f5_d: "One-KVM v2, PiKVM kvmd, NanoKVM, JetKVM, V4L2 + HID.",
+        f6_t: "AIDesk와 2계층 제어", f6_d: "OS 4K 데스크톱은 AIDesk, BIOS/복구는 AIKVM.",
+        oss_title: "오픈소스 KVM 호환성 및 출처",
+        oss_desc: "프로토콜 호환만 제공하며 GPL/AGPL 소스 코드는 포함되지 않습니다.",
+        th_proj: "프로젝트", th_stars: "Stars", th_lic: "라이선스", th_rel: "연동",
+        bench_title: "핵심 사양 한눈에 보기",
+        h1_t: "1080p · 최대 60 FPS", h1_d: "WebRTC P2P 직연결 시 인위적 FPS 상한 없음, 릴레이는 대역폭에 따라 자동 제어.",
+        h2_t: "Hardware H.264", h2_d: "저지연의 부드러운 화면, 장애 시 MJPEG 자동 폴백 및 자동 복구.",
+        h3_t: "~$15 AIKVMbox", h3_d: "BIOS 레벨 제어, 가상 ISO, ATX 전원 및 USB HID.",
+        h4_t: "7.5 MB", h4_d: "단일 정적 바이너리, 시스템 의존성 제로, 플러그 앤 플레이.",
+        bench_note: "캡처 카드는 네이티브 최대 60Hz(1080p/720p)를 지원하며, 실제 프레임레이트는 하드웨어 성능에 따라 달라집니다(ARMv7 / ARM64 / x86).",
+        footer_powered: "Powered by IM.codes"
+      },
+      "es": {
+        nav_site: "IM.codes", nav_aidesk: "AIDesk.to", nav_repo: "Repo principal",
+        badge: "AIKVM.net · Powered by IM.codes · ~$15 AIKVMbox",
+        hero_title: "IP-KVM a nivel de BIOS para humanos y agentes de IA",
+        hero_sub: "Ejecuta en AIKVMbox (~$15) — o tu One-KVM, PiKVM, NanoKVM o JetKVM — para obtener una consola WebRTC de baja latencia con H.264 por hardware, ISO virtual, ATX y puente serie para IA.",
+        cta_start: "Empezar en IM.codes", cta_source: "Ver repo runtime", cta_aidesk: "Combinar con AIDesk.to",
+        shots_title: "Capturas reales",
+        shots_desc: "Capturado en AIKVMbox real (V4L2 + HID, H.264 Native V4L2 M2M, 1920×1080). IDs censurados.",
+        shot_ctrl_cap: "Consola remota 1920×1080 nativa V4L2 M2M H.264.",
+        shot_msd_cap: "Medios virtuales (MSD) con soporte https://, smb:// y nfs://.",
+        topo_title: "Arquitectura y lista de ~$15",
+        topo_desc: "Control fuera de banda por HDMI, USB OTG (HID + MSD + CDC-ACM) y ATX GPIO opcional.",
+        feat_title: "Capacidades principales",
+        f1_t: "V4L2 M2M H.264 nativo", f1_d: "Streaming WebRTC P2P/TURN con respaldo automático MJPEG.",
+        f2_t: "HID y medios virtuales", f2_d: "USB OTG ConfigFS HID (o CH9329) y montaje de ISOs.",
+        f3_t: "Control ATX", f3_d: "Control vía /dev/gpiochipN y autodetección SQLite de One-KVM.",
+        f4_t: "Puente serie IA sin drivers", f4_d: "CDC-ACM para ui_tree y type_text Unicode sin IME.",
+        f5_t: "Multibackend", f5_d: "One-KVM v2, PiKVM kvmd, NanoKVM, JetKVM y V4L2 + HID.",
+        f6_t: "Doble capa con AIDesk", f6_d: "AIDesk para escritorio 4K del SO y AIKVM para BIOS y recuperación.",
+        oss_title: "Compatibilidad open-source KVM",
+        oss_desc: "Solo compatibilidad de protocolo. Sin código fuente GPL ni AGPL.",
+        th_proj: "Proyecto", th_stars: "Stars", th_lic: "Licencia", th_rel: "Integración",
+        bench_title: "Resumen clave",
+        h1_t: "1080p · Hasta 60 FPS", h1_d: "WebRTC P2P directo sin límite artificial de FPS; el relay se adapta al ancho de banda.",
+        h2_t: "Hardware H.264", h2_d: "Vídeo fluido de baja latencia, con respaldo automático a MJPEG y recuperación.",
+        h3_t: "~$15 AIKVMbox", h3_d: "Control a nivel BIOS, ISO virtual, energía ATX y USB HID.",
+        h4_t: "7.5 MB", h4_d: "Binario estático único, cero dependencias del sistema, listo para usar.",
+        bench_note: "La capturadora admite nativamente hasta 60Hz (1080p/720p); la tasa de fotogramas real varía según el rendimiento del hardware (ARMv7 / ARM64 / x86).",
+        footer_powered: "Powered by IM.codes"
+      },
+      "ru": {
+        nav_site: "IM.codes", nav_aidesk: "AIDesk.to", nav_repo: "Основной репо",
+        badge: "AIKVM.net · Powered by IM.codes · ~$15 AIKVMbox",
+        hero_title: "IP-KVM уровня BIOS для людей и ИИ-агентов",
+        hero_sub: "Работайте на AIKVMbox (~$15) — или с существующими One-KVM, PiKVM, NanoKVM, JetKVM — в WebRTC-консоли с аппаратным H.264, виртуальными ISO, ATX и мостом без драйверов для ИИ.",
+        cta_start: "Начать в IM.codes", cta_source: "Репозиторий ядра", cta_aidesk: "В паре с AIDesk.to",
+        shots_title: "Реальные скриншоты",
+        shots_desc: "Снято на реальном AIKVMbox (V4L2 + HID, H.264 Native V4L2 M2M, 1920×1080). ID скрыты.",
+        shot_ctrl_cap: "Удалённая консоль 1920×1080 V4L2 M2M H.264.",
+        shot_msd_cap: "Виртуальные носители (MSD): https://, smb://, nfs://.",
+        topo_title: "Архитектура и сборка за ~$15",
+        topo_desc: "Полное out-of-band управление через HDMI, USB OTG (HID + MSD + CDC-ACM) и ATX GPIO.",
+        feat_title: "Основные возможности",
+        f1_t: "Нативный V4L2 M2M H.264", f1_d: "WebRTC P2P/TURN с автооткатом на MJPEG.",
+        f2_t: "HID и виртуальные носители", f2_d: "USB OTG ConfigFS HID (или CH9329) и монтирование ISO.",
+        f3_t: "Питание ATX", f3_d: "/dev/gpiochipN и автоопределение пинов One-KVM SQLite.",
+        f4_t: "ИИ-мост без драйверов", f4_d: "CDC-ACM для ui_tree и type_text в обход IME.",
+        f5_t: "Мультибэкенд", f5_d: "One-KVM v2, PiKVM kvmd, NanoKVM, JetKVM и V4L2 + HID.",
+        f6_t: "Два уровня с AIDesk", f6_d: "AIDesk для 4K рабочего стола ОС, AIKVM для BIOS и восстановления.",
+        oss_title: "Совместимость с open-source KVM",
+        oss_desc: "Только протокольная совместимость. Код GPL/AGPL не включён.",
+        th_proj: "Проект", th_stars: "Stars", th_lic: "Лицензия", th_rel: "Интеграция",
+        bench_title: "Ключевые показатели",
+        h1_t: "1080p · До 60 FPS", h1_d: "Прямой WebRTC P2P без искусственного лимита FPS; релей адаптируется по полосе.",
+        h2_t: "Hardware H.264", h2_d: "Плавное видео с низкой задержкой, автооткат на MJPEG и автовосстановление.",
+        h3_t: "~$15 AIKVMbox", h3_d: "Контроль уровня BIOS, виртуальные ISO, питание ATX и USB HID.",
+        h4_t: "7.5 MB", h4_d: "Один статический бинарник, ноль системных зависимостей, готов к работе.",
+        bench_note: "Карта захвата аппаратно поддерживает до 60Hz (1080p/720p); фактическая частота кадров зависит от производительности железа (ARMv7 / ARM64 / x86).",
+        footer_powered: "Powered by IM.codes"
+      }
+    };
+
+    function detectLang() {
+      const saved = localStorage.getItem("aikvm_lang");
+      if (saved && I18N[saved]) return saved;
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("zh-tw") || nav.startsWith("zh-hk")) return "zh-TW";
+      if (nav.startsWith("zh")) return "zh-CN";
+      if (nav.startsWith("ja")) return "ja";
+      if (nav.startsWith("ko")) return "ko";
+      if (nav.startsWith("es")) return "es";
+      if (nav.startsWith("ru")) return "ru";
+      return "en";
+    }
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      localStorage.setItem("aikvm_lang", lang);
+      document.getElementById("langSelect").value = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => applyLang(e.target.value));
+    applyLang(detectLang());
+  </script>
+</body>
+</html>

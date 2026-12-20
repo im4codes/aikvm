@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) — Documentation & Media Portal
+
+The documentation, diagrams, and static landing-page assets in this repository
+(im4codes/aikvm) are provided for public reference and attribution to IM.codes
+(https://im.codes).
+
+IMPORTANT: The AIKVM runtime software itself is NOT licensed under CC BY 4.0.
+The runtime source code resides in https://github.com/im4codes/imcodes and is
+governed by the Business Source License 1.1 (BSL 1.1) in that repository.
+
+Third-party trademarks, hardware names, and open-source KVM projects referenced
+in this repository (One-KVM, PiKVM, NanoKVM, JetKVM) remain the property of
+their respective owners and projects. See NOTICE.md for full acknowledgements
+and license details. No GPL or AGPL source code is included in this repository.
