@@ -80,15 +80,22 @@
 
 Pair **AIKVM** with [**AIDesk / AIDesk.to**](https://github.com/im4codes/aidesk) for full lifecycle control:
 
-- **AIDesk (OS-level):** Free, unthrottled 4K remote desktop, 4-screen Desktop Wall, and OS Computer Use (`OCU`).
+- **AIDesk (OS-level):** Free, unthrottled 4K remote desktop, Desktop Wall (up to 16 hosts), and OS Computer Use (`OCU`).
 - **AIKVM (BIOS/Hardware-level):** Pre-boot UEFI/BIOS access, OS crashes, recovery, virtual ISO installs, and hard ATX power cycles.
 
 ## Quick Start
 
-1. **Runtime & Provisioning:** Install and run IM.codes from [im.codes](https://im.codes) or inspect the runtime source in [`im4codes/imcodes`](https://github.com/im4codes/imcodes).
-2. **LAN Provisioning:** Use `scripts/aikvm-lan-provision.mjs` from the main repository to bootstrap an AIKVMbox / Linux KVM host with `imcodes-edge`.
-3. **Optional Windows Bridge:** Copy `imcodes-aikvm-bridge.exe` to the target host and enable `acm.usb0` in ConfigFS — see [`crates/imcodes-aikvm-bridge/README.md`](https://github.com/im4codes/imcodes/blob/main/crates/imcodes-aikvm-bridge/README.md).
-4. **Open Console:** Access your KVM node from any browser, desktop app, iPad, or iPhone inside IM.codes.
+### Fastest: One-KVM Web Terminal (Recommended)
+
+1. **Open AIDesk Downloads:** Sign in to [IM.codes](https://im.codes) / [AIDesk.to](https://aidesk.to) (or your self-hosted [`im4codes/imcodes`](https://github.com/im4codes/imcodes) instance) and open **AIDesk → Downloads**.
+2. **Copy the `ARMv7` Install Command:** Find **`Linux ARMv7` (`AIKVMbox · Headless`)** (or `Linux ARM64` for 64-bit ARM boards) and copy the one-line install command.
+3. **Run in One-KVM Web Terminal:** Open your **One-KVM Web Terminal** in the browser, paste the command, and press Enter — no SSH setup or repo cloning needed.
+4. **Open Console:** Your AIKVM node comes online automatically inside IM.codes / AIDesk from any browser, desktop app, iPad, or iPhone.
+
+### Optional / Advanced
+
+- **Batch LAN Provisioning:** For scripted multi-device LAN rollout without Web Terminal, use `scripts/aikvm-lan-provision.mjs` from [`im4codes/imcodes`](https://github.com/im4codes/imcodes).
+- **Optional Windows AI UI Bridge:** Copy `imcodes-aikvm-bridge.exe` to a Windows target and enable `acm.usb0` in ConfigFS — see [`crates/imcodes-aikvm-bridge/README.md`](https://github.com/im4codes/imcodes/blob/main/crates/imcodes-aikvm-bridge/README.md).
 
 ## Open-Source KVM Compatibility & Acknowledgements
 

@@ -72,6 +72,20 @@
 - **멀티 백엔드 호환:** **One-KVM v2**, **PiKVM(`kvmd`)**, **NanoKVM**, **JetKVM**, 네이티브 **`V4L2 + HID`**.
 - **`imcodes-aikvm-bridge`:** USB **CDC-ACM** 시리얼(`/dev/ttyGS0` ↔ `usbser.sys` `COMx`) 기반 `ui_tree` 및 IME 우회 `type_text`.
 
+## 빠른 시작
+
+### 가장 빠른 방법: One-KVM Web Terminal 원라인 설치 (권장)
+
+1. **AIDesk 다운로드 열기:** [IM.codes](https://im.codes) / [AIDesk.to](https://aidesk.to)(또는 자체 호스팅 [`im4codes/imcodes`](https://github.com/im4codes/imcodes))에 로그인해 **AIDesk → 다운로드**로 이동합니다.
+2. **`ARMv7` 설치 명령 복사:** **`Linux ARMv7` (`AIKVMbox · 헤드리스`)**(64비트 ARM 보드는 `Linux ARM64`) 항목에서 한 줄 설치 명령을 복사합니다.
+3. **One-KVM Web Terminal에서 실행:** 브라우저에서 **One-KVM Web Terminal**을 열고 복사한 명령을 붙여넣어 실행하면 완료됩니다(SSH 클라이언트나 저장소 클론 불필요).
+4. **콘솔 열기:** 설치가 끝나면 AIKVM 노드가 IM.codes / AIDesk(브라우저, 데스크톱 앱, iPad, iPhone)에 자동으로 온라인 표시됩니다.
+
+### 선택 / 고급
+
+- **LAN 일괄 프로비저닝:** Web Terminal 없이 스크립트로 다수 장비를 구성하려면 [`im4codes/imcodes`](https://github.com/im4codes/imcodes)의 `scripts/aikvm-lan-provision.mjs`를 사용하세요.
+- **선택 Windows AI UI 브리지:** 대상 Windows에 `imcodes-aikvm-bridge.exe`를 복사하고 ConfigFS에서 `acm.usb0`를 활성화하세요(자세한 내용: [`crates/imcodes-aikvm-bridge/README.md`](https://github.com/im4codes/imcodes/blob/main/crates/imcodes-aikvm-bridge/README.md)).
+
 ## 오픈소스 KVM 호환성 및 출처
 
 **이 저장소 및 IM.codes에는 어떠한 GPL/AGPL 소스 코드도 포함되어 있지 않습니다.**

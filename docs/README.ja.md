@@ -72,6 +72,20 @@
 - **マルチバックエンド互換:** **One-KVM v2**、**PiKVM (`kvmd`)**、**NanoKVM**、**JetKVM**、ネイティブ **`V4L2 + HID`**。
 - **`imcodes-aikvm-bridge`:** USB **CDC-ACM** シリアル経由（`/dev/ttyGS0` ↔ `usbser.sys` `COMx`）で `ui_tree` と IME 非依存 `type_text` を提供。
 
+## クイックスタート
+
+### 最速：One-KVM Web Terminal でワンライン実行（推奨）
+
+1. **AIDesk のダウンロード画面を開く：** [IM.codes](https://im.codes) / [AIDesk.to](https://aidesk.to)（またはセルフホストの [`im4codes/imcodes`](https://github.com/im4codes/imcodes)）にログインし、**AIDesk → ダウンロード** を開きます。
+2. **`ARMv7` インストールコマンドをコピー：** **`Linux ARMv7`（`AIKVMbox · ヘッドレス`）**（64 ビット ARM ボードの場合は `Linux ARM64`）を選び、1 行のインストールコマンドをコピーします。
+3. **One-KVM Web Terminal で実行：** ブラウザで **One-KVM の Web Terminal** を開き、そのまま貼り付けて Enter を押すだけ（SSH クライアントやリポジトリのクローンは不要です）。
+4. **コンソールを開く：** ノードが自動的にオンラインになり、ブラウザ / デスクトップアプリ / iPad / iPhone の IM.codes / AIDesk からすぐ操作できます。
+
+### オプション / 上級者向け
+
+- **LAN 一括プロビジョニング：** Web Terminal を使わずにスクリプトで一括導入する場合は、[`im4codes/imcodes`](https://github.com/im4codes/imcodes) の `scripts/aikvm-lan-provision.mjs` を利用できます。
+- **オプションの Windows AI UI ブリッジ：** ターゲットの Windows に `imcodes-aikvm-bridge.exe` を配置し、ConfigFS で `acm.usb0` を有効化してください（詳細は [`crates/imcodes-aikvm-bridge/README.md`](https://github.com/im4codes/imcodes/blob/main/crates/imcodes-aikvm-bridge/README.md)）。
+
 ## オープンソース KVM 互換性・謝辞
 
 **本リポジトリおよび IM.codes には GPL/AGPL ソースコードは一切含まれていません。**

@@ -78,8 +78,22 @@
 
 搭配 [**AIDesk / AIDesk.to**](https://github.com/im4codes/aidesk) 涵蓋完整遠端生命週期：
 
-- **AIDesk（OS 層）：** 免費不限速 4K 遠端桌面、4 機桌面牆與 AI Computer Use（`OCU`）。
+- **AIDesk（OS 層）：** 免費不限速 4K 遠端桌面、多機桌面牆（最多 16 台）與 AI Computer Use（`OCU`）。
 - **AIKVM（BIOS / 硬體層）：** UEFI/BIOS 調試、系統當機救援、虛擬 ISO 安裝與 ATX 硬體重開機。
+
+## 快速開始
+
+### 最快方式：One-KVM Web 終端一鍵安裝（推薦）
+
+1. **開啟 AIDesk 下載頁：** 登入 [IM.codes](https://im.codes) / [AIDesk.to](https://aidesk.to)（或你自部署的 [`im4codes/imcodes`](https://github.com/im4codes/imcodes) 實例），前往 **AIDesk → 下載** 頁面。
+2. **複製 `ARMv7` 安裝指令：** 找到 **`Linux ARMv7`（`AIKVMbox · 無頭版`）**（64 位元 ARM 裝置選 `Linux ARM64`），直接複製單行安裝指令。
+3. **在 One-KVM Web Terminal 執行：** 在瀏覽器開啟 **One-KVM 的 Web 終端（Web Terminal）**，貼上指令並按 Enter 執行——無需 SSH 工具、無需複製程式碼倉庫。
+4. **開啟主控台：** 安裝完成後節點會自動上線，隨時可從 IM.codes / AIDesk 網頁版、桌面版、iPad 或 iPhone 存取並操控。
+
+### 選配 / 進階方式
+
+- **區網批次配網：** 如需無 Web 終端的區網指令碼批次部署，可使用主倉 [`im4codes/imcodes`](https://github.com/im4codes/imcodes) 中的 `scripts/aikvm-lan-provision.mjs`。
+- **選配 Windows AI 序列橋：** 在 ConfigFS 啟用 `acm.usb0` 並在目標 Windows 執行 `imcodes-aikvm-bridge.exe`（詳見 [`crates/imcodes-aikvm-bridge/README.md`](https://github.com/im4codes/imcodes/blob/main/crates/imcodes-aikvm-bridge/README.md)）。
 
 ## 開源 KVM 專案引用與相容性說明
 

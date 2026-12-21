@@ -80,15 +80,22 @@
 
 将 **AIKVM** 与 [**AIDesk / AIDesk.to**](https://github.com/im4codes/aidesk) 搭配使用，覆盖全生命周期远程控制：
 
-- **AIDesk（OS 层）：** 免费不限速 4K 远程桌面、4 机桌面墙（Desktop Wall）与 AI Computer Use（`OCU`）。
+- **AIDesk（OS 层）：** 免费不限速 4K 远程桌面、多机桌面墙（Desktop Wall，最多 16 台）与 AI Computer Use（`OCU`）。
 - **AIKVM（BIOS / 硬件层）：** UEFI/BIOS 调试、系统崩溃恢复、虚拟 ISO 装机与 ATX 硬重启。
 
 ## 快速开始
 
-1. **安装运行：** 前往 [im.codes](https://im.codes) 或主仓 [`im4codes/imcodes`](https://github.com/im4codes/imcodes) 获取运行端。
-2. **局域网配网：** 使用主仓 `scripts/aikvm-lan-provision.mjs` 一键为 AIKVMbox / Linux KVM 主机部署 `imcodes-edge`。
-3. **可选 Windows 串口桥：** 在 ConfigFS 中启用 `acm.usb0` 并在目标 Windows 运行 `imcodes-aikvm-bridge.exe`（详见主仓说明文档）。
-4. **打开控制台：** 在 IM.codes Web / Desktop / iPad / iPhone 随时访问并操控 KVM 节点。
+### 最快方式：One-KVM Web 终端一键安装（推荐）
+
+1. **打开 AIDesk 下载页：** 登录 [IM.codes](https://im.codes) / [AIDesk.to](https://aidesk.to)（或你自部署的 [`im4codes/imcodes`](https://github.com/im4codes/imcodes) 实例），进入 **AIDesk → 下载** 页面。
+2. **复制 `ARMv7` 安装命令：** 找到 **`Linux ARMv7`（`AIKVMbox · 无头版`）**（64 位 ARM 设备选 `Linux ARM64`），直接复制一行安装命令。
+3. **在 One-KVM Web Terminal 执行：** 在浏览器打开 **One-KVM 的 Web 终端（Web Terminal）**，粘贴命令并回车执行——无需 SSH 工具、无需拉取源码。
+4. **打开控制台：** 安装完成后节点会自动上线，在 IM.codes / AIDesk 网页端、桌面端、iPad 或 iPhone 随时访问并操控。
+
+### 可选 / 进阶方式
+
+- **局域网批量配网：** 如需免 Web 终端批量脚本部署，可使用主仓 [`im4codes/imcodes`](https://github.com/im4codes/imcodes) 中的 `scripts/aikvm-lan-provision.mjs`。
+- **可选 Windows AI 串口桥：** 在 ConfigFS 中启用 `acm.usb0` 并在目标 Windows 运行 `imcodes-aikvm-bridge.exe`（详见 [`crates/imcodes-aikvm-bridge/README.md`](https://github.com/im4codes/imcodes/blob/main/crates/imcodes-aikvm-bridge/README.md)）。
 
 ## 开源 KVM 项目引用与兼容性说明
 

@@ -72,6 +72,20 @@
 - **Мультибэкенд:** **One-KVM v2**, **PiKVM (`kvmd`)**, **NanoKVM**, **JetKVM** и нативный **`V4L2 + HID`**.
 - **`imcodes-aikvm-bridge`:** мост USB **CDC-ACM** (`/dev/ttyGS0` ↔ `usbser.sys`) с `ui_tree` и Unicode-вводом `type_text` в обход IME.
 
+## Быстрый старт
+
+### Самый быстрый способ: One-KVM Web Terminal (рекомендуется)
+
+1. **Откройте загрузки AIDesk:** Войдите в [IM.codes](https://im.codes) / [AIDesk.to](https://aidesk.to) (или в свой self-hosted [`im4codes/imcodes`](https://github.com/im4codes/imcodes)) и перейдите в раздел **AIDesk → Загрузки**.
+2. **Скопируйте команду для `ARMv7`:** Найдите **`Linux ARMv7` (`AIKVMbox · Без GUI`)** (или `Linux ARM64` для 64-битных ARM-плат) и скопируйте однострочную команду установки.
+3. **Запустите в One-KVM Web Terminal:** Откройте **Web Terminal в интерфейсе One-KVM** в браузере, вставьте команду и нажмите Enter — без SSH и клонирования репозитория.
+4. **Откройте консоль:** Узел AIKVM автоматически появится в сети внутри IM.codes / AIDesk в любом браузере, десктопном приложении, на iPad или iPhone.
+
+### Дополнительно / Для продвинутых
+
+- **Массовое развёртывание в LAN:** Для сценарной установки без Web Terminal используйте `scripts/aikvm-lan-provision.mjs` из [`im4codes/imcodes`](https://github.com/im4codes/imcodes).
+- **Опциональный Windows AI UI Bridge:** Скопируйте `imcodes-aikvm-bridge.exe` на целевой Windows-хост и включите `acm.usb0` в ConfigFS — см. [`crates/imcodes-aikvm-bridge/README.md`](https://github.com/im4codes/imcodes/blob/main/crates/imcodes-aikvm-bridge/README.md).
+
 ## Совместимость с open-source KVM
 
 **Ни этот репозиторий, ни IM.codes не содержат исходный код GPL/AGPL.**
