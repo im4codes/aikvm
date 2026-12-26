@@ -24,3 +24,5 @@ AIKVM interoperates with and credits the following open-source IP-KVM projects f
 | **JetKVM** | [jetkvm/kvm](https://github.com/jetkvm/kvm) | [jetkvm.com](https://jetkvm.com) | `GPL-2.0` | 5,596★ | Protocol compatibility (`jetkvm_driver`) |
 
 \* Star counts recorded as of repository publication snapshot.
+
+- **Remote Computer Use (RCU) Portal**: <https://github.com/im4codes/remote-computer-use>

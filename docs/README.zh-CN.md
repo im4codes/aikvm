@@ -13,6 +13,7 @@
   <a href="https://im.codes"><img src="https://img.shields.io/badge/Powered%20by-IM.codes-38bdf8?style=flat-square" alt="Powered by IM.codes" /></a>
   <a href="https://github.com/im4codes/imcodes"><img src="https://img.shields.io/badge/Runtime-im4codes%2Fimcodes%20(BSL%201.1)-6366f1?style=flat-square" alt="Runtime License" /></a>
   <a href="https://aidesk.to"><img src="https://img.shields.io/badge/Companion-AIDesk.to%204K-34d399?style=flat-square" alt="AIDesk.to Companion" /></a>
+  <a href="https://github.com/im4codes/remote-computer-use"><img src="https://img.shields.io/badge/RCU-Remote%20Computer%20Use-22d3ee?style=flat-square" alt="Remote Computer Use (RCU)" /></a>
 </p>
 
 <p align="center">
@@ -80,7 +81,7 @@
 
 将 **AIKVM** 与 [**AIDesk / AIDesk.to**](https://github.com/im4codes/aidesk) 搭配使用，覆盖全生命周期远程控制：
 
-- **AIDesk（OS 层）：** 免费不限速 4K 远程桌面、多机桌面墙（Desktop Wall，最多 16 台）与 AI Computer Use（`OCU`）。
+- **AIDesk（OS 层）：** 免费不限速 4K 远程桌面、多机桌面墙（Desktop Wall，最多 16 台）与 [RCU (Remote Computer Use)](https://github.com/im4codes/remote-computer-use)。
 - **AIKVM（BIOS / 硬件层）：** UEFI/BIOS 调试、系统崩溃恢复、虚拟 ISO 装机与 ATX 硬重启。
 
 ## 快速开始
